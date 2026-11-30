@@ -1,306 +1,468 @@
-  
-<!DOCTYPE html>  
-<html lang="en">  
-<head>  
-  <meta charset="UTF-8" />  
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />  
-  <title>Will you be my Valentine?</title>  
-  
-  <!-- Confetti library -->  
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>  
-  
-  <style>  
-    :root {  
-      --bg1: #ffd6e7;  
-      --bg2: #ffeef6;  
-      --card: #ffffffcc;  
-      --yes: #ff3b7a;  
-      --yesHover: #ff1f68;  
-    }  
-  
-    * { box-sizing: border-box; }  
-  
-    body {  
-      margin: 0;  
-      min-height: 100svh;  
-      display: grid;  
-      place-items: center;  
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1));  
-      font-family: system-ui, sans-serif;  
-      overflow: hidden;  
-      padding: 16px;  
-    }  
-  
-    /* FULL-SCREEN CONFETTI CANVAS */  
-    #confettiCanvas {  
-      position: fixed;  
-      inset: 0;  
-      width: 100vw;  
-      height: 100vh;  
-      pointer-events: none;  
-      z-index: 9999;  
-    }  
-  
-    .card {  
-      width: min(720px, 92vw);  
-      padding: 26px 22px;  
-      background: var(--card);  
-      backdrop-filter: blur(10px);  
-      border-radius: 22px;  
-      text-align: center;  
-      box-shadow: 0 18px 60px rgba(0,0,0,.15);  
-    }  
-  
-    .art {  
-      width: min(260px, 80vw);  
-      margin: 0 auto 10px;  
-      display: block;  
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,.12));  
-    }  
-  
-    h1 {  
-      font-size: clamp(26px, 4vw, 44px);  
-      margin: 12px 0 18px;  
-    }  
-  
-    .button-zone {  
-      position: relative;  
-      width: min(520px, 92%);  
-      height: 150px;  
-      margin: 0 auto;  
-      touch-action: none;  
-    }  
-  
-    button {  
-      position: absolute;  
-      top: 50%;  
-      transform: translateY(-50%);  
-      padding: 16px 24px;  
-      font-size: 18px;  
-      font-weight: 800;  
-      border-radius: 999px;  
-      border: none;  
-      cursor: pointer;  
-      box-shadow: 0 10px 24px rgba(0,0,0,.14);  
-      user-select: none;  
-      -webkit-tap-highlight-color: transparent;  
-      transition: transform .12s ease, background .12s ease;  
-    }  
-  
-    #yesBtn {  
-      left: 18%;  
-      background: var(--yes);  
-      color: #fff;  
-    }  
-    #yesBtn:hover { background: var(--yesHover); }  
-  
-    #noBtn {  
-      left: 62%;  
-      background: #e5e7eb;  
-      color: #111827;  
-    }  
-  
-    .hint {  
-      margin-top: 10px;  
-      font-size: 13px;  
-      opacity: .7;  
-    }  
-  
-    .result {  
-      display: none;  
-      margin-top: 18px;  
-      animation: pop .35s ease;  
-    }  
-  
-    .result h2 {  
-      font-size: clamp(30px, 4.5vw, 46px);  
-      margin: 10px 0;  
-    }  
-  
-    .fireworks {  
-      width: min(380px, 90vw);  
-      margin: 0 auto;  
-      display: block;  
-    }  
-  
-    @keyframes pop {  
-      from { transform: scale(.96); opacity: 0; }  
-      to { transform: scale(1); opacity: 1; }  
-    }  
-  </style>  
-</head>  
-  
-<body>  
-  <canvas id="confettiCanvas"></canvas>  
-  
-  <main class="card">  
-    <!-- ANIMAL WITH HEART -->  
-    <svg class="art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">  
-      <defs>  
-        <linearGradient id="fur" x1="0" x2="1">  
-          <stop offset="0" stop-color="#f7c7a1"/>  
-          <stop offset="1" stop-color="#f2a97b"/>  
-        </linearGradient>  
-        <linearGradient id="heart" x1="0" x2="1">  
-          <stop offset="0" stop-color="#ff4d7d"/>  
-          <stop offset="1" stop-color="#ff1f68"/>  
-        </linearGradient>  
-      </defs>  
-  
-      <path d="M250 50 C250 33 270 25 282 38  
-               C294 25 314 33 314 50  
-               C314 78 282 92 282 106  
-               C282 92 250 78 250 50Z"  
-            fill="url(#heart)"/>  
-  
-      <path d="M90 120 C90 70 140 40 190 60  
-               C240 40 290 70 290 120  
-               C290 180 240 210 190 210  
-               C140 210 90 180 90 120Z"  
-            fill="url(#fur)"/>  
-  
-      <path d="M110 92 L95 55 L140 78 Z" fill="#f2a97b"/>  
-      <path d="M270 92 L285 55 L240 78 Z" fill="#f2a97b"/>  
-  
-      <circle cx="160" cy="130" r="8"/>  
-      <circle cx="220" cy="130" r="8"/>  
-  
-      <path d="M190 144 C186 144 182 148 182 152  
-               C182 160 190 164 190 170  
-               C190 164 198 160 198 152  
-               C198 148 194 144 190 144Z"  
-            fill="#ff7aa2"/>  
-    </svg>  
-  
-    <h1>Payal Maheshwari,  will you be my valentine?</h1>  
-  
-    <section class="button-zone" id="zone">  
-      <button id="yesBtn">Yes</button>  
-      <button id="noBtn">No</button>  
-    </section>  
-  
-    <!-- HINT -->  
-    <div class="hint" id="hint">No seems a bit shy xD</div>  
-  
-    <section class="result" id="result">  
-      <h2>YAYAYAYY!!</h2>  
-      <img  
-        class="fireworks"  
-        src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"  
-        alt="Fireworks"  
-      />  
-    </section>  
-  </main>  
-  
-  <script>  
-    const zone = document.getElementById("zone");  
-    const yesBtn = document.getElementById("yesBtn");  
-    const noBtn = document.getElementById("noBtn");  
-    const result = document.getElementById("result");  
-    const hint = document.getElementById("hint");  
-  
-    /* ---------- CONFETTI ---------- */  
-    const confettiCanvas = document.getElementById("confettiCanvas");  
-  
-    function resizeConfettiCanvas() {  
-      const dpr = Math.max(1, window.devicePixelRatio || 1);  
-      confettiCanvas.width = Math.floor(window.innerWidth * dpr);  
-      confettiCanvas.height = Math.floor(window.innerHeight * dpr);  
-      confettiCanvas.style.width = "100vw";  
-      confettiCanvas.style.height = "100vh";  
-    }  
-  
-    resizeConfettiCanvas();  
-    window.addEventListener("resize", resizeConfettiCanvas);  
-    window.addEventListener("orientationchange", () => setTimeout(resizeConfettiCanvas, 150));  
-  
-    const confettiInstance = confetti.create(confettiCanvas, {  
-      resize: false,  
-      useWorker: true  
-    });  
-  
-    function fullScreenConfetti() {  
-      const end = Date.now() + 1600;  
-  
-      (function frame() {  
-        confettiInstance({  
-          particleCount: 12,  
-          spread: 90,  
-          startVelocity: 45,  
-          ticks: 180,  
-          origin: { x: Math.random(), y: Math.random() * 0.3 }  
-        });  
-        if (Date.now() < end) requestAnimationFrame(frame);  
-      })();  
-  
-      setTimeout(() => {  
-        confettiInstance({  
-          particleCount: 300,  
-          spread: 140,  
-          startVelocity: 60,  
-          ticks: 220,  
-          origin: { x: 0.5, y: 0.55 }  
-        });  
-      }, 300);  
-    }  
-  
-    /* ---------- YES BUTTON GROWS ---------- */  
-    let yesScale = 1;  
-    function growYes() {  
-      yesScale = Math.min(2.2, yesScale + 0.1);  
-      yesBtn.style.transform = `translateY(-50%) scale(${yesScale})`;  
-    }  
-  
-    /* ---------- NO BUTTON RUNS AWAY ---------- */  
-    function clamp(n, min, max) {  
-      return Math.max(min, Math.min(max, n));  
-    }  
-  
-    function moveNo(px, py) {  
-      const z = zone.getBoundingClientRect();  
-      const b = noBtn.getBoundingClientRect();  
-  
-      let dx = (b.left + b.width / 2) - px;  
-      let dy = (b.top + b.height / 2) - py;  
-      let mag = Math.hypot(dx, dy) || 1;  
-      dx /= mag;  
-      dy /= mag;  
-  
-      let newLeft = (b.left - z.left) + dx * 150;  
-      let newTop  = (b.top - z.top) + dy * 150;  
-  
-      newLeft = clamp(newLeft, 0, z.width - b.width);  
-      newTop  = clamp(newTop, 0, z.height - b.height);  
-  
-      noBtn.style.left = newLeft + "px";  
-      noBtn.style.top = newTop + "px";  
-      noBtn.style.transform = "none";  
-  
-      growYes();  
-    }  
-  
-    zone.addEventListener("pointermove", e => {  
-      const b = noBtn.getBoundingClientRect();  
-      const d = Math.hypot(  
-        (b.left + b.width / 2) - e.clientX,  
-        (b.top + b.height / 2) - e.clientY  
-      );  
-      if (d < 140) moveNo(e.clientX, e.clientY);  
-    });  
-  
-    noBtn.addEventListener("click", e => e.preventDefault());  
-  
-    /* ---------- YES CLICK ---------- */  
-    yesBtn.addEventListener("click", () => {  
-      zone.style.display = "none";  
-      hint.style.display = "none";     // HIDE THE HINT  
-      result.style.display = "block";  
-      resizeConfettiCanvas();  
-      fullScreenConfetti();  
-    });  
-  </script>  
-</body>  
-</html>  
-  
-  
-  
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Date With Me?</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #fff0f3;
+    overflow-x: hidden;
+}
+
+/* FIRST PAGE */
+
+.invitation {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff0f3, #ffd6df);
+}
+
+.photo {
+    width: min(85%, 320px);
+    height: 390px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    margin-bottom: 25px;
+}
+
+.invitation h1 {
+    color: #b4234b;
+    font-size: clamp(25px, 5vw, 36px);
+    margin-bottom: 12px;
+}
+
+.invitation p {
+    color: #70404d;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    min-height: 110px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 14px 30px;
+    transition: 0.2s ease;
+}
+
+#yesBtn {
+    background: #e63965;
+    color: white;
+    position: relative;
+    z-index: 2;
+    transform: scale(1);
+}
+
+#noBtn {
+    background: #555;
+    color: white;
+    position: absolute;
+    left: 62%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+/* THEATRE */
+
+.theatre {
+    display: none;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at center,
+        #482020 0%,
+        #190909 65%,
+        #080303 100%
+    );
+    color: white;
+    text-align: center;
+    padding: 45px 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.theatre-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.theatre h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    margin: 15px 0;
+    color: #ffe0a3;
+}
+
+.theatre p {
+    font-size: 17px;
+    color: #f5dada;
+    margin-bottom: 25px;
+}
+
+/* CINEMA SCREEN */
+
+.cinema-screen {
+    width: min(90%, 650px);
+    min-height: 190px;
+    margin: 35px auto;
+    background: linear-gradient(145deg, #fff5e5, #e8d4c1);
+    border: 9px solid #8b5e3c;
+    border-radius: 8px;
+    box-shadow: 0 0 35px rgba(255, 220, 170, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #532d2d;
+}
+
+#screenMessage {
+    font-size: clamp(20px, 4vw, 29px);
+    font-weight: bold;
+}
+
+/* THEATRE CURTAINS */
+
+.curtain {
+    position: fixed;
+    top: 0;
+    width: 51%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #65000c,
+        #a40019 25px,
+        #76000e 50px
+    );
+    z-index: 5;
+    transition: transform 1.8s ease-in-out;
+}
+
+.curtain.left {
+    left: 0;
+}
+
+.curtain.right {
+    right: 0;
+}
+
+.theatre.open .curtain.left {
+    transform: translateX(-100%);
+}
+
+.theatre.open .curtain.right {
+    transform: translateX(100%);
+}
+
+/* CHOOSE MOVIE BUTTON */
+
+#showMoviesBtn {
+    background: #d7a34a;
+    color: #241307;
+    padding: 15px 28px;
+    margin: 10px;
+}
+
+/* MYSTERY TICKETS */
+
+.movie-options {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 35px auto;
+    max-width: 750px;
+}
+
+.movie-ticket {
+    background: linear-gradient(145deg, #fff0cf, #e9bd75);
+    color: #552b20;
+    border: 2px dashed #8b542b;
+    border-radius: 14px;
+    padding: 25px 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.movie-ticket:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 10px 25px rgba(255,200,100,0.3);
+}
+
+.ticket-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.movie-ticket h3 {
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #552b20;
+}
+
+.movie-ticket p {
+    color: #713c2c;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.movie-ticket span {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #713c2c;
+}
+
+/* FINAL CONFIRMATION */
+
+#confirmation {
+    display: none;
+    color: #ffe0a3;
+    font-size: 22px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .photo {
+        height: 350px;
+        width: min(85%, 290px);
+    }
+
+    .movie-options {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+    }
+
+    .movie-ticket {
+        padding: 22px;
+    }
+
+    .cinema-screen {
+        min-height: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE: DATE INVITATION -->
+
+<section class="invitation" id="invitation">
+
+    <img
+        src="./date-photo.png"
+        alt="Our picture"
+        class="photo"
+    >
+
+    <h1>Will you be my date tonight?</h1>
+
+    <p>Are you 1 and 2? because you're my <3</p>
+
+    <div class="buttons" id="buttonZone">
+
+        <button id="yesBtn" onclick="acceptDate()">
+            YES!
+        </button>
+
+        <button id="noBtn">
+            NO
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SECOND PAGE: CINEMA THEATRE -->
+
+<section class="theatre" id="theatre">
+
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+
+    <div class="theatre-content">
+
+        <h1>Welcome to the P&P Movie Night</h1>
+
+        <p>What is Team Dimsums watching today?</p>
+
+        <div class="cinema-screen">
+            <div id="screenMessage">
+                YOUR PRIVATE SCREENING
+            </div>
+        </div>
+
+        <button id="showMoviesBtn" onclick="showMovies()">
+            Choose the movie
+        </button>
+
+
+        <!-- THREE HIDDEN MYSTERY TICKETS -->
+
+        <div class="movie-options" id="movieOptions">
+
+            <div class="movie-ticket" onclick="selectMovie(1)">
+                <div class="ticket-icon">🎟️</div>
+                <p>Movie 1</p>
+               </div>
+
+            <div class="movie-ticket" onclick="selectMovie(2)">
+                <div class="ticket-icon">🎟️</div>
+                <p>Movie 2</p>
+            </div>
+
+            <div class="movie-ticket" onclick="selectMovie(3)">
+                <div class="ticket-icon">🎟️</div>
+                <p>Movie 3</p>
+            </div>
+
+        </div>
+
+        <div id="confirmation"></div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* NO BUTTON RUNS AWAY */
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttonZone = document.getElementById("buttonZone");
+
+let yesScale = 1;
+
+function moveNoButton() {
+
+    const zone = buttonZone.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+
+    const maxX = Math.max(0, zone.width - btn.width);
+    const maxY = Math.max(0, zone.height - btn.height);
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+    noBtn.style.transform = "none";
+
+    yesScale += 0.12;
+    yesBtn.style.transform = `scale(${yesScale})`;
+}
+
+noBtn.addEventListener("pointerenter", moveNoButton);
+
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+}, { passive: false });
+
+noBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
+
+
+/* YES BUTTON: OPEN THE THEATRE */
+
+function acceptDate() {
+
+    document.getElementById("invitation").style.display = "none";
+
+    const theatre = document.getElementById("theatre");
+
+    theatre.style.display = "block";
+
+    setTimeout(function() {
+        theatre.classList.add("open");
+    }, 100);
+
+}
+
+
+/* REVEAL THE THREE MYSTERY TICKETS */
+
+function showMovies() {
+
+    document.getElementById("movieOptions").style.display = "grid";
+
+    document.getElementById("showMoviesBtn").style.display = "none";
+
+    document.getElementById("screenMessage").innerText =
+        "Pick one of your three surprises!";
+
+}
+
+
+/* MOVIE SELECTION */
+
+function selectMovie(number) {
+
+    const movies = {
+        1: "Movie One",
+        2: "Movie Two",
+        3: "Movie Three"
+    };
+
+    const selectedMovie = movies[number];
+
+    document.getElementById("screenMessage").innerText =
+        "Your surprise is... " + selectedMovie + "!";
+
+    document.getElementById("movieOptions").style.display = "none";
+
+    document.getElementById("confirmation").style.display = "block";
+
+    document.getElementById("confirmation").innerHTML =
+        "It's a date!<br><br>" +
+        "You've unlocked: " + selectedMovie +
+        "<br><br>Feel free to bring your snacks and my snacc xP";
+
+}
+
+</script>
+
+</body>
+</html>
