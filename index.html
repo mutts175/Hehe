@@ -19,10 +19,7 @@ body {
     overflow-x: hidden;
 }
 
-    <audio id="backgroundMusic" loop preload="auto">
-    <source src="./song.mp3" type="audio/mpeg">
-</audio>
-
+    
 /* FIRST PAGE */
 
 .invitation {
@@ -286,6 +283,11 @@ button {
 
 <body>
 
+    <audio id="backgroundMusic" loop preload="auto">
+    <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+
 <!-- FIRST PAGE: DATE INVITATION -->
 
 <section class="invitation" id="invitation">
@@ -361,28 +363,6 @@ button {
     </div>
 
 </section>
-
-/* START MUSIC ON FIRST CLICK OR TAP */
-
-const backgroundMusic = document.getElementById("backgroundMusic");
-
-let musicStarted = false;
-
-document.addEventListener("click", function() {
-
-    if (!musicStarted) {
-
-        backgroundMusic.play()
-            .then(() => {
-                musicStarted = true;
-            })
-            .catch(error => {
-                console.log("Music playback was blocked:", error);
-            });
-
-    }
-
-});
     
 <script>
 
@@ -482,7 +462,23 @@ function selectMovie(number) {
         "<br><br>Feel free to bring your snacks and my snacc (iykyk) xP";
 
 }
+const backgroundMusic = document.getElementById("backgroundMusic");
 
+let musicStarted = false;
+
+document.addEventListener("click", function() {
+
+    if (!musicStarted) {
+        backgroundMusic.play()
+            .then(() => {
+                musicStarted = true;
+            })
+            .catch(error => {
+                console.log("Music playback failed:", error);
+            });
+    }
+
+});
 </script>
 
 </body>
