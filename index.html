@@ -19,6 +19,10 @@ body {
     overflow-x: hidden;
 }
 
+    <audio id="backgroundMusic" loop preload="auto">
+    <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
 /* FIRST PAGE */
 
 .invitation {
@@ -358,7 +362,28 @@ button {
 
 </section>
 
+/* START MUSIC ON FIRST CLICK OR TAP */
 
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+let musicStarted = false;
+
+document.addEventListener("click", function() {
+
+    if (!musicStarted) {
+
+        backgroundMusic.play()
+            .then(() => {
+                musicStarted = true;
+            })
+            .catch(error => {
+                console.log("Music playback was blocked:", error);
+            });
+
+    }
+
+});
+    
 <script>
 
 /* NO BUTTON RUNS AWAY */
