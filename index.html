@@ -294,8 +294,6 @@ button {
 
     <h1>Will you be my date tonight?</h1>
 
-    <p>Are you 1 and 2? because you're my <3</p>
-
     <div class="buttons" id="buttonZone">
 
         <button id="yesBtn" onclick="acceptDate()">
@@ -303,7 +301,7 @@ button {
         </button>
 
         <button id="noBtn">
-            NO
+            no
         </button>
 
     </div>
@@ -322,16 +320,14 @@ button {
 
         <h1>Welcome to the P&P Movie Night</h1>
 
-        <p>What is Team Dimsums watching today?</p>
-
         <div class="cinema-screen">
             <div id="screenMessage">
-                YOUR PRIVATE SCREENING
+                What is Team Dimsums watching today?
             </div>
         </div>
 
         <button id="showMoviesBtn" onclick="showMovies()">
-            Choose the movie
+            Sneak peek
         </button>
 
 
@@ -441,9 +437,9 @@ function showMovies() {
 function selectMovie(number) {
 
     const movies = {
-        1: "Movie One",
-        2: "Movie Two",
-        3: "Movie Three"
+        1: "Nobody Wants This",
+        2: "Drishyam 3",
+        3: "SOTY After Dark"
     };
 
     const selectedMovie = movies[number];
@@ -458,7 +454,7 @@ function selectMovie(number) {
     document.getElementById("confirmation").innerHTML =
         "It's a date!<br><br>" +
         "You've unlocked: " + selectedMovie +
-        "<br><br>Feel free to bring your snacks and my snacc xP";
+        "<br><br>Feel free to bring your snacks and my snacc (iykyk) xP";
 
 }
 
